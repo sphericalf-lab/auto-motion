@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Auto Motion v20.6 P8 — Duplikat Lokal</title>
+<title>Studio Motion — Simulasi Gerak & Studio Adegan Video</title>
 <style>
   :root{
     --bg:#0f1220; --panel:#181c2e; --panel2:#1f2440; --line:#2c3357;
@@ -119,7 +119,7 @@
 </head>
 <body>
 <header>
-  <div class="brand">AUTO MOTION <span class="ver">v20.6 P8</span>
+  <div class="brand">STUDIO MOTION
     <small>SIMULASI GERAK &amp; STUDIO ADEGAN VIDEO</small></div>
   <label>Mode
     <select id="modeSel">
@@ -293,7 +293,7 @@
   <!-- ============ MODE AI (Racikan aturan kamus) ============ -->
   <div class="ai-box">
     <h3>🧠 Mode AI — Racikan Otomatis</h3>
-    <p class="ai-note">Bukan model AI generatif: rancangan dibuat oleh <b>aturan dari kamus Auto Motion</b> (deteksi emosi DE, pola kalimat PM, topik AN) yang diterapkan ke teksmu. Tidak ada data yang dikirim ke mana pun — semua dihitung lokal di browser.</p>
+    <p class="ai-note">Bukan model AI generatif: rancangan dibuat oleh <b>aturan dari kamus</b> (deteksi emosi DE, pola kalimat PM, topik AN) yang diterapkan ke teksmu. Tidak ada data yang dikirim ke mana pun — semua dihitung lokal di browser.</p>
     <div class="grid2" style="margin-top:10px">
       <div>
         <div class="field"><label>Teks / judul adegan</label>
@@ -442,7 +442,7 @@
 <script>
 "use strict";
 /* ================================================================
-   AUTO MOTION v20.6 P8 — DUPLIKAT LOKAL
+   STUDIO MOTION — berdasarkan kamus Auto Motion v20.6 P8
    Dibangun ulang dari nol berdasarkan daftar kamus yang diekstrak
    dari kode sumber aplikasi aslinya (Gemini Canvas, ContentScaleUp).
    BUKAN aplikasi aslinya. Satu file, tanpa dependensi eksternal.
@@ -717,7 +717,7 @@ function bangunSystemPromptAgent(){
   const latarTxt = (ELEMEN_SUB.chapter||[]).map(l=>l+" ("+(SUB_LABEL[l]||l)+")").join(", ");
   const fontTxt = Object.entries(FONT_LABEL).map(([f,l])=>f+" ("+l+")").join(", ");
   return [
-    "Kamu adalah perancang adegan video untuk aplikasi \"Auto Motion v20.6 P8\" (studio adegan video vertikal 9:16).",
+    "Kamu adalah perancang adegan video untuk aplikasi \"Studio Motion\" (studio adegan video vertikal 9:16).",
     "Tugasmu: dari permintaan pengguna, rancang SATU adegan dan jawab HANYA dengan satu blok JSON (tanpa teks lain, tanpa pagar markdown).",
     "Skema JSON (wajib semua field): {\"gaya\": string, \"transisi\": string, \"animasiTeks\": string, \"efekTeks\": string, \"font\": string, \"latar\": string, \"elemen\": [{\"jenis\": string, \"sub\": string}] (maks 3), \"judul\": string, \"teks\": string, \"suasana\": string, \"alasan\": string, \"balasan\": string}.",
     "\"balasan\" adalah penjelasan singkat berbahasa Indonesia untuk pengguna (1-2 kalimat). \"alasan\" adalah alasan singkat pemilihan gaya/transisi (1 kalimat). \"teks\" adalah teks adegan (maks 40 karakter, Bahasa Indonesia). \"judul\" adalah judul adegan (maks 30 karakter).",
@@ -807,7 +807,7 @@ function agentTampilkanHasil(r){
     pil("Latar", SUB_LABEL[r.latar]||r.latar) +
     pil("Elemen", r.elemen.map(e=>ELEMEN_LABEL[e.jenis].trim()+" ("+(SUB_LABEL[e.sub]||e.sub)+")").join(", ")) +
     '<ul>' + r.alasan.map(a=>'<li>'+a+'</li>').join("") + '</ul>' +
-    '<p class="alasan">Dirancang oleh model Gemini (API) memakai kamus Auto Motion.</p></div>';
+    '<p class="alasan">Dirancang oleh model Gemini (API) memakai kamus.</p></div>';
   $("btnTerapkanAgent").disabled = false;
 }
 function agentTampilkanChat(){
@@ -1256,7 +1256,7 @@ $("skenarioSel").addEventListener("change",()=>{ resetSim(); });
 $("btnBersihLog").addEventListener("click",()=>{ logItems=[]; renderLog(); });
 $("btnExport").addEventListener("click",()=>{
   const data = {
-    aplikasi:"Auto Motion v20.6 P8 — Duplikat Lokal",
+    aplikasi:"Studio Motion",
     skenario: sim ? sim.nama : null,
     waktuAnalisisDetik: +waktuJalan.toFixed(2),
     skorPresisi: $("statSkor").textContent,
@@ -2429,7 +2429,7 @@ async function eksporVideoAdegan(){
 }
 $("btnEksporVideoAdegan").addEventListener("click", eksporVideoAdegan);
 $("btnEksporProyek").addEventListener("click", ()=>{
-  const data={aplikasi:"Auto Motion v20.6 P8 — Duplikat Lokal", versi:1, diekspor:new Date().toISOString(),
+  const data={aplikasi:"Studio Motion", versi:1, diekspor:new Date().toISOString(),
     adegan: adeganTersimpan,
     pengaturan:{transisi:$("transisiSel").value, durasiTransisi:$("durasiSel").value, suasana:$("suasanaSel").value,
       caption: document.querySelector("#captionChips .chip.sel")?.dataset.v||"plain",
@@ -2446,7 +2446,7 @@ $("imporProyekFile").addEventListener("change", ()=>{
   rd.onload=()=>{
     try{
       const data=JSON.parse(rd.result);
-      if(!data || !Array.isArray(data.adegan)) throw new Error("format tidak dikenal (bukan proyek Auto Motion)");
+      if(!data || !Array.isArray(data.adegan)) throw new Error("format tidak dikenal (bukan proyek Studio Motion)");
       adeganTersimpan=data.adegan.map(a=>({jenis:a.jenis||"bola", nama:a.nama||"Adegan", teks:a.teks||"", suasana:a.suasana||"upbeat", cta:a.cta||"", caption:a.caption||"plain", elemen:a.elemen||"hook", sub:a.sub||"", anim:a.anim||"blur", efek:a.efek||"solid", font:a.font||"inter", latarAset:a.latarAset||"", mediaAset:a.mediaAset||""}));
       simpanLS(); renderDaftarAdegan();
       const p=data.pengaturan||{};
