@@ -326,7 +326,7 @@
   <!-- ============ AI AGENT (model Gemini sungguhan, BYOK) ============ -->
   <div class="ai-box" id="agentBox">
     <h3>🤖 AI Agent — Gemini (Model Sungguhan)</h3>
-    <p class="ai-note">Agent ini memanggil <b>model Gemini sungguhan</b> lewat API Google, memakai <b>kunci API milikmu sendiri</b> (BYOK — bring your own key). Kuncimu hanya tersimpan di localStorage browser ini (kunci <span class="mono">automotion_gemini_key</span>) dan hanya dikirim ke <span class="mono">generativelanguage.googleapis.com</span> saat kamu menekan Kirim. Kunci tidak pernah tertulis di file ini, di adegan tersimpan, atau di hasil export.</p>
+    <p class="ai-note">Agent ini memanggil <b>model Gemini sungguhan</b> lewat API Google, memakai <b>kunci API milikmu sendiri</b> (BYOK — bring your own key). Kuncimu hanya tersimpan di localStorage browser ini (kunci <span class="mono">studiomotion_gemini_key</span>) dan hanya dikirim ke <span class="mono">generativelanguage.googleapis.com</span> saat kamu menekan Kirim. Kunci tidak pernah tertulis di file ini, di adegan tersimpan, atau di hasil export.</p>
     <div class="grid2" style="margin-top:10px">
       <div>
         <h3 style="margin-top:0">Kunci API Gemini</h3>
@@ -686,11 +686,11 @@ function terapkanRancangan(){
 /* ================================================================
    AI AGENT — model Gemini sungguhan (BYOK)
    Kunci API milik pengguna, hanya di localStorage browser
-   (automotion_gemini_key), hanya dikirim ke
+   (studiomotion_gemini_key), hanya dikirim ke
    generativelanguage.googleapis.com saat pengguna menekan Kirim.
    Kunci TIDAK PERNAH tertulis di file ini, di log, atau di adegan.
    ================================================================ */
-const AGENT_KEY_LS = "automotion_gemini_key";
+const AGENT_KEY_LS = "studiomotion_gemini_key";
 const AGENT_API_HOST = "https://generativelanguage.googleapis.com";
 let agentRiwayat = [];   /* [{peran:"user"|"model"|"err", teks}] */
 let agentRancangan = null;
@@ -1269,10 +1269,10 @@ $("btnExport").addEventListener("click",()=>{
   const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
   const a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
-  a.download="auto-motion-analisis.json";
+  a.download="studio-motion-analisis.json";
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
-  catatLog("Log diekspor ke auto-motion-analisis.json.");
+  catatLog("Log diekspor ke studio-motion-analisis.json.");
 });
 
 /* ================================================================
@@ -2192,7 +2192,7 @@ renderDaftarSegmen();
 /* ================================================================
    TAB ASET — impor media (IndexedDB) + ekspor/impor proyek
    ================================================================ */
-const IDB_NAMA="automotion-db", IDB_VERSI=1, IDB_STORE="aset";
+const IDB_NAMA="studiomotion-db", IDB_VERSI=1, IDB_STORE="aset";
 let idb=null, idbGagal=false;
 let asetDaftar=[];        /* [{id,nama,tipe,ukuran,blob,dibuat}] */
 let asetUrl={};           /* id -> objectURL */
@@ -2384,7 +2384,7 @@ $("btnEksporFrame").addEventListener("click", ()=>{
   sceneCanvas.toBlob(b=>{
     if(!b){ $("statusPutar").textContent="Ekspor frame gagal."; return; }
     window.__amLastFrameExport={ukuran:b.size, waktu:new Date().toISOString()};
-    unduhBlob(b, "auto-motion-frame.png");
+    unduhBlob(b, "studio-motion-frame.png");
     $("statusPutar").textContent="Frame diekspor: "+(b.size/1024).toFixed(1)+" KB PNG.";
   }, "image/png");
 });
@@ -2421,7 +2421,7 @@ async function eksporVideoAdegan(){
   const blob=new Blob(chunks,{type:mime||"video/webm"});
   window.__amLastSceneExport={ukuran:blob.size, durasi, tipe:blob.type, waktu:new Date().toISOString()};
   if(blob.size>0){
-    unduhBlob(blob,"auto-motion-adegan-"+durasi+"dtk.webm");
+    unduhBlob(blob,"studio-motion-adegan-"+durasi+"dtk.webm");
     $("statusEksporVideo").textContent="Video adegan diekspor: "+(blob.size/1024).toFixed(1)+" KB .webm ("+durasi+" dtk, tanpa audio).";
   } else {
     $("statusEksporVideo").textContent="Ekspor video gagal: rekaman kosong (0 byte).";
@@ -2437,7 +2437,7 @@ $("btnEksporProyek").addEventListener("click", ()=>{
     aset: asetDaftar.map(a=>({id:a.id, nama:a.nama, tipe:a.tipe, ukuran:a.ukuran}))};
   const json=JSON.stringify(data,null,2);
   window.__amLastProjectExport={ukuran:new Blob([json]).size, jumlahAdegan: adeganTersimpan.length, json};
-  unduhBlob(new Blob([json],{type:"application/json"}), "auto-motion-proyek.json");
+  unduhBlob(new Blob([json],{type:"application/json"}), "studio-motion-proyek.json");
   $("proyekStatus").textContent="Proyek diekspor: "+adeganTersimpan.length+" adegan, "+asetDaftar.length+" referensi aset (tanpa kunci API, tanpa file media).";
 });
 $("imporProyekFile").addEventListener("change", ()=>{
